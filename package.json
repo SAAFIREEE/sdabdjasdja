@@ -1,0 +1,30 @@
+{
+  "name": "community-bot",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "tsx src/bot.ts",
+    "register": "tsx src/registerCommands.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/bot.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev --name init"
+  },
+  "dependencies": {
+    "discord.js": "^14.16.3",
+    "@discordjs/rest": "^2.4.0",
+    "discord-api-types": "^0.37.83",
+    "distube": "^4.2.4",
+    "@distube/yt-dlp": "^1.4.6",
+    "@distube/spotify": "^1.6.4",
+    "dotenv": "^16.4.5",
+    "prisma": "^5.18.0",
+    "@prisma/client": "^5.18.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.5.4"
+  }
+}
