@@ -23,7 +23,15 @@ export default {
     const row = new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(menu);
     const msg = await interaction.reply({ content: `**${title}**`, components: [row], fetchReply: true });
 
-    await prisma.rolePanel.create({ data: { guildId: interaction.guildId!, channelId: msg.channelId, messageId: msg.id, title, options: opts as any } });
+    await prisma.rolePanel.create({
+      data: {
+        guildId: interaction.guildId!,
+        channelId: msg.channelId,
+        messageId: msg.id,
+        title,
+        options: JSON.stringify(opts)
+      }
+    });
 
     const collector = msg.createMessageComponentCollector({ componentType: ComponentType.StringSelect, time: 1000 * 60 * 60 * 24 * 7 });
     collector.on('collect', async i => {
